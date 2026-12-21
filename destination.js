@@ -40,7 +40,7 @@ const destinations = {
         image: "images/trikuteshwara.jpg",
 
         // Actual filename from your VS Code screenshot
-        video: "videos/trikuteshwar.mp4",
+        video: "videos/trikuteshwara.mp4",
 
         description: `Trikuteshwara Temple is a significant example
         of Kalyana Chalukya architecture. The temple complex is
