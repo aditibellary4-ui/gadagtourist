@@ -1,3 +1,8 @@
+/* ================================
+   BRIGHT PASTEL THEME - EXPLORE GADAG
+================================ */
+
+/* Global Reset */
 * {
     margin: 0;
     padding: 0;
@@ -5,137 +10,367 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f7f1;
-    color: #263d30;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #FFF8F0;
+    color: #49394F;
+    line-height: 1.7;
 }
+
+/* ================================
+   NAVIGATION BAR
+================================ */
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 7%;
-    background: white;
+    padding: 20px 7%;
+    background: #E9DDF0;
+    border-bottom: 1px solid #DDCBE5;
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: bold;
-    color: #244b38;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #65466F;
     text-decoration: none;
 }
 
 .back-link {
     text-decoration: none;
-    color: #244b38;
+    color: #65466F;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
+.back-link:hover {
+    color: #D77F82;
+}
+
+/* ================================
+   DESTINATION HERO
+================================ */
+
 .destination-hero {
-    padding: 85px 20px;
+    padding: 90px 20px;
     text-align: center;
-    background: #294d39;
-    color: white;
+    color: #563D58;
+    background: linear-gradient(
+        120deg,
+        #F8CFC4,
+        #F2D6E5,
+        #FFF0C9
+    );
 }
 
 .destination-hero .eyebrow {
-    color: #d6b77e;
+    color: #98677F;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+    text-transform: uppercase;
 }
 
 .destination-hero h1 {
-    font-size: clamp(32px,5vw,48px);
-    margin: 18px 0;
+    font-size: clamp(34px, 5vw, 54px);
+    margin: 18px 0 10px;
+    color: #563D58;
+    line-height: 1.2;
 }
 
+.destination-hero p {
+    font-size: 16px;
+    color: #765D72;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
 .content-section {
-    max-width: 1000px;
-    margin: 45px auto;
-    padding: 0 20px;
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 0 22px;
+}
+
+/* Destination Image */
+
+.photo-section {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #E5D9E9;
+    box-shadow: 0 12px 30px rgba(92, 65, 95, 0.10);
 }
 
 .photo-section img {
     display: block;
     width: 100%;
-    height: 420px;
+    height: 440px;
     object-fit: cover;
-    border-radius: 15px;
-    background: #dce5dc;
+    transition: transform 0.5s ease;
 }
+
+.photo-section:hover img {
+    transform: scale(1.025);
+}
+
+/* ================================
+   CONTENT CARDS
+================================ */
 
 .details-card {
-    background: white;
-    padding: 30px;
-    border-radius: 14px;
-    margin-top: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    background: #FFFFFF;
+    padding: 34px;
+    border-radius: 20px;
+    margin-top: 28px;
+    box-shadow: 0 8px 25px rgba(92, 65, 95, 0.07);
+    border: 1px solid #F0E6EC;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.eyebrow {
-    color: #a17b42;
-    font-size: 12px;
-    letter-spacing: 2px;
-    font-weight: bold;
+.details-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(92, 65, 95, 0.11);
+}
+
+.details-card:nth-of-type(2) {
+    border-top: 5px solid #BFDCC5;
+}
+
+.details-card:nth-of-type(3) {
+    border-top: 5px solid #C9B9E2;
+}
+
+.details-card:nth-of-type(4) {
+    border-top: 5px solid #F3C3B6;
+}
+
+.details-card:nth-of-type(5) {
+    border-top: 5px solid #B8D9EA;
+}
+
+.details-card:nth-of-type(6) {
+    border-top: 5px solid #F3D995;
 }
 
 .details-card h2 {
-    font-size: 25px;
-    margin: 15px 0;
+    font-size: 26px;
+    margin: 12px 0 16px;
+    color: #60496A;
 }
 
 .details-card p:not(.eyebrow) {
     line-height: 1.9;
-    color: #626c64;
+    color: #716775;
 }
+
+/* ================================
+   VIDEO SECTION
+================================ */
 
 video {
     display: block;
     width: 100%;
     max-height: 480px;
-    margin-top: 20px;
-    border-radius: 12px;
-    background: #111;
+    margin-top: 22px;
+    border-radius: 15px;
+    background: #DCD1E8;
+    border: 4px solid #EEE6F4;
 }
 
-.notice {
-    font-size: 13px;
+/* ================================
+   TRANSPORT INFORMATION
+================================ */
+
+.transport-item {
+    background: #EAF4F8;
+    padding: 18px 22px;
     margin-top: 15px;
+    border-radius: 13px;
+    border-left: 5px solid #91C5D9;
 }
+
+.transport-item:nth-child(even) {
+    background: #EDF5E9;
+    border-left-color: #A8CDA7;
+}
+
+.transport-item h3 {
+    color: #536B72;
+    margin-bottom: 6px;
+}
+
+#localTransportList {
+    padding-left: 22px;
+    margin-top: 12px;
+    color: #716775;
+}
+
+#localTransportList li {
+    padding: 5px 0;
+}
+
+/* ================================
+   BUTTONS AND MAP LINKS
+================================ */
 
 .action-button {
     display: inline-block;
     margin-top: 22px;
-    padding: 14px 22px;
-    background: #244b38;
-    color: white;
+    padding: 13px 24px;
+    background: #E9B8C5;
+    color: #583D55;
     text-decoration: none;
-    border-radius: 8px;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: 0.3s ease;
 }
 
 .action-button:hover {
-    background: #a17b42;
+    background: #D79CB5;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ================================
+   NOTICE AND EMERGENCY SECTION
+================================ */
+
+.notice {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #8B777F;
 }
 
 .emergency-card {
-    border-left: 5px solid #b64b42;
+    background: #FFF5F2;
+    border-left: 5px solid #E7A29B;
 }
 
+/* ================================
+   FOOTER
+================================ */
+
 footer {
-    background: #244b38;
-    padding: 30px;
-    color: white;
+    background: #654B6D;
+    padding: 38px 20px;
+    color: #F9EAF1;
     text-align: center;
     line-height: 2;
 }
 
-@media(max-width:600px) {
+footer h3 {
+    font-size: 24px;
+    color: #FFE1C9;
+    letter-spacing: 1px;
+}
+
+footer p {
+    color: #EADBEA;
+    font-size: 14px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
     .navbar {
-        padding: 18px 5%;
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .back-link {
+        font-size: 13px;
+    }
+
+    .destination-hero {
+        padding: 65px 18px;
+    }
+
+    .content-section {
+        margin: 30px auto;
+        padding: 0 15px;
     }
 
     .photo-section img {
-        height: 250px;
+        height: 260px;
     }
 
     .details-card {
-        padding: 22px;
+        padding: 23px;
+        margin-top: 20px;
+    }
+
+    .details-card h2 {
+        font-size: 22px;
+    }
+
+    .action-button {
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+    video {
+        max-height: 280px;
+    }
+
+    footer {
+        padding: 28px 15px;
+    }
+}
+/* ================================
+   TRANSPORTATION GUIDE - EXTRA STYLING
+================================ */
+
+.details-card h3 {
+    color: #6D5875;
+    font-size: 19px;
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+#busStandInfo,
+#railwayInfo {
+    background: #EAF4F8;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #91C5D9;
+}
+
+#railwayInfo {
+    background: #F4EDF8;
+    border-left-color: #C9B9E2;
+}
+
+#localTransportList {
+    background: #EDF5E9;
+    padding: 18px 20px 18px 40px;
+    border-radius: 12px;
+    border-left: 5px solid #A8CDA7;
+    margin-top: 12px;
+}
+
+#localTransportList li {
+    padding: 7px 0;
+}
+
+@media (max-width: 600px) {
+    .details-card h3 {
+        font-size: 17px;
+    }
+
+    #busStandInfo,
+    #railwayInfo,
+    #localTransportList {
+        padding: 15px;
     }
 }

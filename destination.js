@@ -15,14 +15,32 @@ const destinations = {
         Kannada poet Kumaravyasa and his literary work.`,
 
         food: "Explore food outlets and restaurants in Gadag city.",
-        hospital: "Search for hospitals and medical facilities in Gadag."
+        hospital: "Search for hospitals and medical facilities in Gadag.",
+
+        busStand: `Start from Gadag Bus Stand. The temple is located
+        within Gadag town. Visitors can use auto-rickshaws, local
+        transport or private vehicles.`,
+
+        railway: `From Gadag Railway Station, visitors can reach
+        the temple using auto-rickshaws, taxis or other available
+        local transport.`,
+
+        localTransport: [
+            "Auto-rickshaws",
+            "Local buses, where available",
+            "Taxi services",
+            "Private vehicles"
+        ]
     },
+
 
     trikuteshwara: {
         name: "Trikuteshwara Temple",
         location: "Trikuteshwara Temple, Gadag, Karnataka",
         image: "images/trikuteshwara.jpg",
-        video: "videos/trikuteshwara.mp4",
+
+        // Actual filename from your VS Code screenshot
+        video: "videos/trikuteshwar.mp4",
 
         description: `Trikuteshwara Temple is a significant example
         of Kalyana Chalukya architecture. The temple complex is
@@ -33,8 +51,24 @@ const destinations = {
         noted for its remarkable craftsmanship.`,
 
         food: "Explore restaurants and local food outlets near Trikuteshwara Temple.",
-        hospital: "Search for hospitals and medical facilities near Gadag city."
+        hospital: "Search for hospitals and medical facilities near Gadag city.",
+
+        busStand: `From Gadag Bus Stand, visitors can travel to
+        Trikuteshwara Temple using auto-rickshaws, local transport
+        or private vehicles.`,
+
+        railway: `From Gadag Railway Station, visitors can reach
+        Trikuteshwara Temple by auto-rickshaw, taxi or other
+        available local transport.`,
+
+        localTransport: [
+            "Auto-rickshaws",
+            "Local buses, where available",
+            "Taxi services",
+            "Private vehicles"
+        ]
     },
+
 
     lakkundi: {
         name: "Lakkundi",
@@ -52,8 +86,24 @@ const destinations = {
         in Karnataka's architectural and Jain heritage.`,
 
         food: "Explore restaurants and food facilities near Lakkundi.",
-        hospital: "Search for hospitals and medical facilities near Lakkundi."
+        hospital: "Search for hospitals and medical facilities near Lakkundi.",
+
+        busStand: `From Gadag Bus Stand, visitors can travel towards
+        Lakkundi by checking available local buses or arranging a
+        taxi or private vehicle.`,
+
+        railway: `From Gadag Railway Station, visitors can travel
+        towards Lakkundi by road using available taxis, buses or
+        private vehicles.`,
+
+        localTransport: [
+            "Local buses, subject to availability",
+            "Auto-rickshaws",
+            "Taxi services",
+            "Private vehicles"
+        ]
     },
+
 
     dambal: {
         name: "Dambal",
@@ -71,8 +121,22 @@ const destinations = {
         heritage of the region.`,
 
         food: "Explore food outlets and restaurants near Dambal.",
-        hospital: "Search for hospitals and medical facilities near Dambal."
+        hospital: "Search for hospitals and medical facilities near Dambal.",
+
+        busStand: `From Gadag Bus Stand, visitors can travel
+        towards Dambal by checking available bus services or
+        arranging a taxi or private vehicle.`,
+
+        railway: `From Gadag Railway Station, visitors can
+        travel towards Dambal using available road transport.`,
+
+        localTransport: [
+            "Buses, subject to availability",
+            "Taxi services",
+            "Private vehicles"
+        ]
     },
+
 
     magadi: {
         name: "Magadi Bird Sanctuary",
@@ -89,8 +153,23 @@ const destinations = {
         nature lovers, birdwatchers and photography enthusiasts.`,
 
         food: "Explore food facilities around Magadi and nearby villages.",
-        hospital: "Search for hospitals around Magadi and nearby towns."
+        hospital: "Search for hospitals around Magadi and nearby towns.",
+
+        busStand: `From Gadag Bus Stand, visitors should check
+        available buses towards Magadi village. Taxis or private
+        vehicles can also be arranged for the journey.`,
+
+        railway: `From Gadag Railway Station, visitors can travel
+        towards Magadi by road using a pre-arranged taxi or
+        available transport services.`,
+
+        localTransport: [
+            "Buses, subject to availability",
+            "Taxi services",
+            "Private vehicles"
+        ]
     },
+
 
     bhishma: {
         name: "Bhishma Lake – Basaveshwara Statue",
@@ -108,15 +187,33 @@ const destinations = {
         Vachana literature.`,
 
         food: "Explore restaurants and food facilities near Bhishma Lake.",
-        hospital: "Search for hospitals and medical facilities in Gadag."
+        hospital: "Search for hospitals and medical facilities in Gadag.",
+
+        busStand: `From Gadag Bus Stand, visitors can reach the
+        lake using available auto-rickshaws, taxis or other
+        local transport.`,
+
+        railway: `From Gadag Railway Station, visitors can travel
+        towards Bhishma Lake using available auto-rickshaws,
+        taxis or private vehicles.`,
+
+        localTransport: [
+            "Auto-rickshaws",
+            "Local buses, where available",
+            "Taxi services",
+            "Private vehicles"
+        ]
     }
+
 };
 
 
-// Read selected destination from URL
+// READ SELECTED DESTINATION FROM URL
+
 const params = new URLSearchParams(window.location.search);
 const placeId = params.get("place");
 const place = destinations[placeId];
+
 
 if (place) {
 
@@ -125,14 +222,20 @@ if (place) {
     document.getElementById("placeName").textContent = place.name;
     document.getElementById("placeLocation").textContent = place.location;
     document.getElementById("locationText").textContent = place.location;
-    document.getElementById("placeDescription").textContent = place.description;
-    document.getElementById("foodDescription").textContent = place.food;
-    document.getElementById("hospitalDescription").textContent = place.hospital;
 
-    // Display destination photograph
+    document.getElementById("placeDescription").textContent =
+        place.description;
+
+    document.getElementById("foodDescription").textContent =
+        place.food;
+
+    document.getElementById("hospitalDescription").textContent =
+        place.hospital;
+
+
+    // DESTINATION PHOTOGRAPH
+
     const image = document.getElementById("placeImage");
-
-    image.src = place.image;
 
     image.onerror = function() {
         this.alt = "Photograph not added yet for " + place.name;
@@ -140,48 +243,116 @@ if (place) {
         this.style.display = "none";
 
         const message = document.createElement("p");
-        message.textContent = "Destination photograph: " + place.name +
-            ". Add the correct image file to the images folder.";
+
+        message.textContent =
+            "Add the correct photograph for " + place.name +
+            " inside the images folder.";
+
         this.parentElement.appendChild(message);
     };
 
-    // Display local destination video
+    image.src = place.image;
+
+
+    // DESTINATION VIDEO
+
     const video = document.getElementById("placeVideo");
     const videoSource = document.getElementById("videoSource");
     const videoMessage = document.getElementById("videoMessage");
+
+    videoMessage.textContent = "";
+    video.style.display = "block";
 
     videoSource.src = place.video;
     video.load();
 
     video.addEventListener("error", function() {
         video.style.display = "none";
+
         videoMessage.textContent =
-            "The video for " + place.name +
-            " has not been added. Place the MP4 file in the videos folder.";
+            "Video not found. Please check the MP4 filename " +
+            "inside your videos folder.";
     });
 
-    // Google Maps destination link
+
+    // TRANSPORTATION INFORMATION
+
+    document.getElementById("busStandInfo").textContent =
+        place.busStand;
+
+    document.getElementById("railwayInfo").textContent =
+        place.railway;
+
+
+    // LOCAL TRANSPORTATION LIST
+
+    const transportList =
+        document.getElementById("localTransportList");
+
+    transportList.innerHTML = "";
+
+    place.localTransport.forEach(function(item) {
+
+        const li = document.createElement("li");
+
+        li.textContent = item;
+
+        transportList.appendChild(li);
+
+    });
+
+
+    // GOOGLE MAPS DIRECTIONS
+
+    function createDirections(origin) {
+
+        return "https://www.google.com/maps/dir/?api=1" +
+            "&origin=" + encodeURIComponent(origin) +
+            "&destination=" + encodeURIComponent(place.location) +
+            "&travelmode=driving";
+    }
+
+
+    document.getElementById("busDirectionLink").href =
+        createDirections("Gadag Bus Stand, Karnataka");
+
+
+    document.getElementById("railwayDirectionLink").href =
+        createDirections("Gadag Railway Station, Karnataka");
+
+
+    // DESTINATION MAP
+
     document.getElementById("mapLink").href =
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent(place.location);
 
-    // Nearby restaurants
+
+    // NEARBY RESTAURANTS
+
     document.getElementById("foodLink").href =
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent("Restaurants near " + place.location);
 
-    // Nearby hospitals
+
+    // NEARBY HOSPITALS
+
     document.getElementById("hospitalLink").href =
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent("Hospitals near " + place.location);
+
 
 } else {
 
     document.querySelector("main").innerHTML = `
         <section class="details-card">
             <h2>Destination Not Found</h2>
+
             <p>Please return to the homepage and select a valid destination.</p>
-            <a href="index.html" class="action-button">Back to Home</a>
+
+            <a href="index.html" class="action-button">
+                Back to Home
+            </a>
         </section>
     `;
 }
